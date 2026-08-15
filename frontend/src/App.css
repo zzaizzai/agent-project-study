@@ -68,6 +68,80 @@
   font-style: italic;
 }
 
+.trace-block {
+  margin-bottom: 8px;
+}
+
+.trace-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trace-toggle:hover {
+  color: var(--text-h);
+}
+
+.trace-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+}
+
+.trace-step {
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.trace-step-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.trace-step p {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 140%;
+}
+
+.trace-args {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.trace-reasoning p {
+  color: var(--text);
+  font-style: italic;
+}
+
+.trace-tool_call {
+  border-color: var(--accent-border);
+}
+
+.trace-tool_result p {
+  color: var(--text-h);
+}
+
 .chat-error {
   margin: 0 24px 12px;
   padding: 10px 14px;

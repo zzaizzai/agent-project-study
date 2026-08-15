@@ -2,10 +2,10 @@ import uuid
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from langchain_core.messages import HumanMessage
 
-from agent import extract_reply, get_agent
+from agent import run_turn
 from config import FLASK_PORT
+from tools import REQUIRED_TRIP_PLAN_FIELDS
 
 app = Flask(__name__)
 CORS(app)
@@ -31,25 +31,22 @@ def chat():
     history = _sessions.setdefault(session_id, [])
 
     try:
-        agent = get_agent()
-        result = agent.invoke({"messages": history + [HumanMessage(content=message)]})
+        reply, trace, updated_history = run_turn(history, message)
     except RuntimeError as exc:
         return jsonify({"error": str(exc)}), 500
     except Exception as exc:  # Gemini/네트워크 오류 등을 사용자에게 JSON으로 전달
         return jsonify({"error": f"에이전트 호출 중 오류가 발생했습니다: {exc}"}), 502
 
-    _sessions[session_id] = result["messages"]
-    reply = extract_reply(result["messages"])
+    _sessions[session_id] = updated_history
 
-    return jsonify({"session_id": session_id, "reply": reply})
+    return jsonify({"session_id": session_id, "reply": reply, "trace": trace})
 
 
 @app.route("/api/trip-plans", methods=["POST"])
 def create_trip_plan():
     """에이전트의 submit_trip_plan 도구가 호출하는 출장 신청 API. 실제 서비스에서는 사내 시스템/외부 API로 대체하면 됩니다."""
     payload = request.get_json(silent=True) or {}
-    required = ["traveler_name", "destination", "start_date", "end_date", "purpose"]
-    missing = [key for key in required if not payload.get(key)]
+    missing = [key for key in REQUIRED_TRIP_PLAN_FIELDS if not payload.get(key)]
     if missing:
         return jsonify({"error": f"필수 항목 누락: {', '.join(missing)}"}), 400
 

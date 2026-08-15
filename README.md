@@ -23,7 +23,7 @@ copy .env.example .env
 `.env` 파일을 열어 아래 값을 채워주세요.
 
 - `GOOGLE_API_KEY`: [Google AI Studio](https://aistudio.google.com/)에서 발급받은 API 키
-- `GEMINI_MODEL`: 사용할 Gemini 모델 ID (기본값 `gemini-3.5-flash`). Google AI Studio에서 해당 모델명이 실제로 존재하는지 먼저 확인하세요. 존재하지 않으면 `models list` API나 AI Studio 콘솔에서 정확한 모델 ID로 교체하면 됩니다.
+- `GEMINI_MODEL`: 사용할 Gemini 모델 ID (기본값 `gemini-3.5-flash-lite`, 확인 완료). AI Studio 콘솔에 보이는 표시 이름(예: "Gemini 3.5 Flash Lite")을 그대로 넣으면 `unexpected model name format` 오류가 나므로, 반드시 소문자-하이픈 형식(예: `gemini-3.5-flash-lite`)으로 입력하세요.
 - `FLASK_PORT`: 백엔드 포트 (기본 5000)
 - `BACKEND_BASE_URL`: 에이전트의 tool이 `/api/trip-plans`를 호출할 때 사용할 베이스 URL (기본 `http://localhost:5000`)
 
